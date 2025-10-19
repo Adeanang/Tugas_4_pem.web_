@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karya | Ade Anang Kurniawan - mahasiswa TI</title>
+    
+    <style>
+        /* --- 0. FONT & RESET DASAR --- */
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary-color: #FF6464;
+            --secondary-color: #00A8CC;
+            --dark-color: #21243D;
+            --light-color: #8695A7;
+            --bg-light: #EDF7FA;
+            --white: #FFF;
+            --gray-bg: #E5E5E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--white);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 860px; /* Lebar konten utama sesuai desain */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+        }
+        
+        /* Tambahan: Styling untuk link judul karya */
+        .work-details h3 a {
+            color: var(--dark-color);
+            transition: color 0.2s;
+        }
+        
+        .work-details h3 a:hover {
+            color: var(--primary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 1. HEADER (DESKTOP LAYOUT) --- */
+        .header {
+            display: flex;
+            justify-content: flex-end; /* Navigasi di kanan */
+            align-items: center;
+            padding: 30px 60px;
+            height: 100px;
+            position: relative; /* Untuk penempatan menu mobile */
+        }
+
+        .header .logo {
+            display: none; /* Logo disembunyikan di desktop */
+        }
+
+        .header .nav {
+            display: flex;
+        }
+
+        .header .nav a {
+            font-size: 20px;
+            font-weight: 500;
+            color: #000;
+            margin-left: 33px;
+            transition: color 0.2s;
+        }
+        
+        /* Memberikan warna merah pada link "Karya" karena ini adalah halaman aktif */
+        .header .nav a[href="works.html"] {
+            color: var(--primary-color);
+        }
+
+        .header .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none; /* Tombol menu disembunyikan di desktop */
+        }
+
+        /* --- 2. WORK PAGE HEADER/TITLE --- */
+        .work-page-title {
+            padding: 70px 0 20px 0;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 60px;
+        }
+
+        /* --- 3. FEATURED WORKS SECTION (Dipakai sebagai list utama) --- */
+        .featured-works {
+            padding-bottom: 70px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* Hapus h2 dari index.html karena sudah ada h1 di halaman ini */
+        .featured-works h2 {
+            display: none; 
+        }
+
+        .work-item {
+            display: grid;
+            /* CSS GRID: 2 kolom (246px untuk gambar, 1fr untuk detail) */
+            grid-template-columns: 246px 1fr; 
+            gap: 18px;
+            padding: 25px 0;
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 180px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .work-details h3 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            /* Hapus margin-bottom default agar tidak terlalu jauh dari link */
+        }
+
+        .work-meta {
+            margin-bottom: 15px;
+        }
+
+        .work-meta .year {
+            display: inline-block;
+            background-color: var(--dark-color);
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 16px;
+            margin-right: 20px;
+        }
+
+        .work-meta .category {
+            font-size: 20px;
+            color: var(--light-color);
+        }
+
+        .work-divider {
+            border: 0;
+            border-top: 1px solid #E0E0E0;
+            margin: 10px 0;
+        }
+
+        /* --- 4. FOOTER --- */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            margin: 0 17px;
+            display: inline-block;
+        }
+
+        .social-links img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .copyright {
+            margin-top: 26px;
+            font-size: 14px;
+        }
+
+        /* ======================================= */
+        /* --- MEDIA QUERY: TAMPILAN MOBILE (MAX-WIDTH: 768px) --- */
+        /* ======================================= */
+        @media (max-width: 768px) {
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .work-page-title {
+                font-size: 30px;
+                text-align: center;
+                padding: 30px 0 20px 0;
+            }
+
+            /* HEADER: MOBILE - Diperbarui untuk fungsionalitas menu toggle */
+            .header {
+                justify-content: space-between;
+                padding: 15px 15px;
+                align-items: flex-start;
+            }
+
+            .header .logo {
+                display: block; /* Tampilkan logo di mobile */
+                font-weight: 700;
+                font-size: 20px;
+            }
+
+            .header .nav {
+                /* POSISI MENU MOBILE (tersembunyi secara default) */
+                display: none; 
+                position: absolute;
+                top: 70px; /* Di bawah header */
+                right: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: column; /* Menu menumpuk */
+                z-index: 10;
+            }
+
+            .header .nav.open {
+                display: flex; /* TAMPILKAN MENU saat kelas 'open' ditambahkan oleh JS */
+            }
+
+            .header .nav a {
+                margin: 0;
+                padding: 15px 20px;
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                text-align: right;
+            }
+
+            .header .nav a:last-child {
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block; 
+                background: none;
+                border: none;
+                font-size: 30px;
+                cursor: pointer;
+            }
+            
+            /* FEATURED WORKS SECTION: MOBILE */
+            .work-item {
+                /* CSS GRID: 1 kolom di mobile */
+                grid-template-columns: 1fr; 
+                padding: 20px 0;
+                text-align: center;
+            }
+            
+            .work-item img {
+                height: auto;
+                width: 100%;
+                max-height: 200px;
+            }
+            
+            .work-details h3 {
+                font-size: 24px;
+            }
+            
+            .work-meta {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Halo, Saya Ade</div>
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a> 
+            <a href="works.html">Karya</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Kontak</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Tombol menu">&#9776;</button>
+    </header>
+
+    <main class="container">
+        <h1 class="work-page-title">Karya</h1>
+
+        <section class="featured-works">
+            
+            <article class="work-item">
+                <img src="dasboard.jpg" alt="Sistem Informasi Inventory"> 
+                <div class="work-details">
+                    <h3><a href="works_detail.html">Sistem Informasi Inventaris Berbasis Web</a></h3>
+                    <div class="work-meta">
+                        <span class="year">2020</span>
+                        <span class="category">Pengembangan Sistem</span>
+                    </div>
+                    <p>Sistem manajemen aset yang dirancang untuk melacak dan mengelola stok peralatan IT dengan fitur pelaporan real-time dan integrasi barcode.</p>
+                </div>
+            </article>
+            
+            <hr class="work-divider">
+
+            <article class="work-item">
+                <img src="Map.jpg" alt="Aplikasi Monitoring Jaringan">
+                <div class="work-details">
+                    <h3><a href="works_detail.html">Aplikasi Pemantauan Jaringan Real-time</a></h3>
+                    <div class="work-meta">
+                        <span class="year">2018</span>
+                        <span class="category">Jaringan Komputer</span>
+                    </div>
+                    <p>Alat yang dikembangkan untuk memonitor lalu lintas data, latensi, dan ketersediaan server menggunakan protokol SNMP dan visualisasi grafis.</p>
+                </div>
+            </article>
+
+            <hr class="work-divider">
+
+            <article class="work-item">
+                <img src="ui reosable.jpg" alt="Panduan Setup Server Ubuntu">
+                <div class="work-details">
+                    <h3><a href="works_detail.html">Panduan Setup Server Ubuntu untuk Produksi</a></h3>
+                    <div class="work-meta">
+                        <span class="year">2018</span>
+                        <span class="category">Server & Sistem Operasi</span>
+                    </div>
+                    <p>Dokumentasi teknis lengkap mengenai konfigurasi awal, hardening, dan instalasi LAMP stack pada sistem operasi Ubuntu Server 20.04 LTS.</p>
+                </div>
+            </article>
+            
+            <hr class="work-divider">
+
+            <article class="work-item">
+                <img src="Map.jpg" alt="Studi Kasus Keamanan Cloud">
+                <div class="work-details">
+                    <h3><a href="works_detail.html">Audit Keamanan Infrastruktur Komputasi Awan (Cloud)</a></h3>
+                    <div class="work-meta">
+                        <span class="year">2017</span>
+                        <span class="category">Keamanan IT</span>
+                    </div>
+                    <p>Studi kasus mendalam mengenai identifikasi kerentanan dan implementasi praktik terbaik keamanan pada layanan cloud publik (IaaS/PaaS).</p>
+                </div>
+            </article>
+            
+            <hr class="work-divider">
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><img src="FB.jpg" alt="Facebook"></a>
+            <a href="#" aria-label="Instagram"><img src="IG.jpg" alt="Instagram"></a>
+            <a href="#" aria-label="Twitter"><img src="tw.jpg" alt="Twitter"></a>
+            <a href="#" aria-label="LinkedIn"><img src="Linkedin.jpg" alt="LinkedIn"></a>
+        </div>
+        <p class="copyright">Hak Cipta ©2020 Ade Anang Kurniawan. Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            var nav = document.getElementById('main-nav');
+            // Menambahkan atau menghapus class 'open' pada elemen navigasi
+            nav.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

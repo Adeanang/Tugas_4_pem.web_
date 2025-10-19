@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Karya: Sistem Informasi Inventaris | Ade Anang Kurniawan</title>
+    
+    <style>
+        /* --- 0. FONT & RESET DASAR --- */
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary-color: #FF6464;
+            --secondary-color: #00A8CC;
+            --dark-color: #21243D;
+            --light-color: #8695A7;
+            --bg-light: #EDF7FA;
+            --white: #FFF;
+            --gray-bg: #E5E5E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--white);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 680px; /* Lebih sempit untuk konten detail sesuai desain */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 1. HEADER (SAMA DENGAN FILE LAIN) --- */
+        .header {
+            display: flex;
+            justify-content: flex-end; /* Navigasi di kanan */
+            align-items: center;
+            padding: 30px 60px;
+            height: 100px;
+            position: relative;
+            max-width: 860px; /* Agar menu di tengah */
+            margin: 0 auto;
+        }
+
+        .header .logo {
+            display: none;
+        }
+
+        .header .nav {
+            display: flex;
+        }
+
+        .header .nav a {
+            font-size: 20px;
+            font-weight: 500;
+            color: #000;
+            margin-left: 33px;
+            transition: color 0.2s;
+        }
+
+        .header .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* --- 2. WORK DETAIL CONTENT --- */
+        .work-detail-header {
+            padding: 30px 0 30px 0;
+        }
+
+        .work-detail-header h1 {
+            font-size: 38px; /* Lebih kecil dari h1 di index */
+            font-weight: 900;
+            line-height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .work-meta {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .work-meta .year {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 16px;
+            margin-right: 20px;
+        }
+
+        .work-meta .category {
+            font-size: 20px;
+            color: var(--light-color);
+            font-weight: 400;
+        }
+
+        .work-detail-header p {
+            font-size: 16px;
+            line-height: 23px;
+            margin-bottom: 30px;
+        }
+
+        /* Konten Detail */
+        .work-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: block;
+        }
+        
+        .work-content h2 {
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 40px;
+        }
+        
+        .work-content h3 {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 35px;
+        }
+        
+        .work-content p {
+            font-size: 16px;
+            line-height: 23px;
+            margin-bottom: 20px;
+        }
+        
+        /* Memberi margin atas untuk menjaga jarak dari gambar sebelumnya */
+        .content-section:first-of-type {
+            margin-top: 30px;
+        }
+
+        /* --- 3. FOOTER (SAMA DENGAN FILE LAIN) --- */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            margin: 0 17px;
+            display: inline-block;
+        }
+
+        .social-links img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .copyright {
+            margin-top: 26px;
+            font-size: 14px;
+        }
+
+        /* ======================================= */
+        /* --- MEDIA QUERY: TAMPILAN MOBILE (MAX-WIDTH: 768px) --- */
+        /* ======================================= */
+        @media (max-width: 768px) {
+            
+            .container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+            
+            /* HEADER: MOBILE */
+            .header {
+                justify-content: space-between;
+                padding: 15px 15px;
+                align-items: flex-start;
+                max-width: 100%; /* Full width */
+            }
+
+            .header .logo {
+                display: block; 
+                font-weight: 700;
+                font-size: 20px;
+            }
+
+            .header .nav {
+                display: none; 
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                z-index: 10;
+            }
+
+            .header .nav.open {
+                display: flex; 
+            }
+
+            .header .nav a {
+                margin: 0;
+                padding: 15px 20px;
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                text-align: right;
+            }
+
+            .header .nav a:last-child {
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block; 
+                background: none;
+                border: none;
+                font-size: 30px;
+                cursor: pointer;
+            }
+            
+            /* WORK DETAIL: MOBILE */
+            .work-detail-header h1 {
+                font-size: 28px;
+                line-height: 38px;
+            }
+
+            .work-meta .year {
+                font-size: 14px;
+            }
+
+            .work-meta .category {
+                font-size: 16px;
+            }
+            
+            .work-content h2 {
+                font-size: 24px;
+            }
+            
+            .work-content h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Halo, Saya Ade</div>
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a> 
+            <a href="works.html">Karya</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Kontak</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Tombol menu">&#9776;</button>
+    </header>
+
+    <main class="container">
+        <article class="work-detail">
+            <header class="work-detail-header">
+                <h1>Perancangan Sistem Informasi Inventaris Berbasis Web</h1>
+                <div class="work-meta">
+                    <span class="year">2020</span>
+                    <span class="category">Pengembangan Sistem, UI/UX</span>
+                </div>
+                <p>Proyek ini melibatkan perancangan dan implementasi sistem manajemen aset (inventaris) untuk membantu perusahaan dalam melacak peralatan IT secara real-time dan efisien. Fokus utama adalah pada pengalaman pengguna (UX) yang intuitif dan dasbor visual yang informatif.</p>
+            </header>
+
+            <section class="work-content">
+                <img src="dasboard.jpg" alt="Tampilan Dashboard Sistem Inventaris"> 
+                
+                <div class="content-section">
+                    <h2>Tujuan dan Metodologi</h2>
+                    <h3>Analisis Kebutuhan Pengguna</h3>
+                    <p>Fase awal melibatkan wawancara mendalam dengan tim operasional dan IT untuk mengidentifikasi pain points dalam proses inventaris manual. Kami menggunakan metode user-centered design untuk memastikan solusi yang dibangun benar-benar menyelesaikan masalah pengguna.</p>
+                </div>
+                
+                <img src="Map.jpg" alt="Ilustrasi Kendaraan Aset"> 
+
+                <div class="content-section">
+                    <h2>Implementasi dan Teknologi</h2>
+                    <h3>Teknologi Inti yang Digunakan</h3>
+                    <p>Sistem ini dibangun menggunakan kerangka kerja modern (misalnya, Laravel/CodeIgniter) di sisi backend dan framework Vue/React di sisi frontend. Basis data PostgreSQL dipilih karena keandalan dan skalabilitasnya. Integrasi scanner barcode juga dilakukan untuk mempercepat proses check-in dan check-out aset.</p>
+                </div>
+                
+                <img src="ui reosable.jpg" alt="Tampilan UI Transaksi Check-out Aset">
+
+                <div class="content-section">
+                    <h2>Hasil dan Dampak</h2>
+                    <p>Setelah implementasi, perusahaan mencatat penurunan waktu yang dibutuhkan untuk audit inventaris sebesar 60%, dan tingkat kesalahan data aset berkurang hingga 85%. Dasbor yang dirancang memungkinkan manajer IT mendapatkan gambaran yang jelas mengenai status aset secara instan.</p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><img src="FB.jpg" alt="Facebook"></a>
+            <a href="#" aria-label="Instagram"><img src="IG.jpg" alt="Instagram"></a>
+            <a href="#" aria-label="Twitter"><img src="tw.jpg" alt="Twitter"></a>
+            <a href="#" aria-label="LinkedIn"><img src="Linkedin.jpg" alt="LinkedIn"></a>
+        </div>
+        <p class="copyright">Hak Cipta ©2020 Ade Anang Kurniawan. Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            var nav = document.getElementById('main-nav');
+            // Menambahkan atau menghapus class 'open' pada elemen navigasi
+            nav.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

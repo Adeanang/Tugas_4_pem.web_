@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak | Ade Anang Kurniawan - mahasiswa TI</title>
+    
+    <style>
+        /* --- 0. FONT & RESET DASAR --- */
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary-color: #FF6464;
+            --secondary-color: #00A8CC;
+            --dark-color: #21243D;
+            --light-color: #8695A7;
+            --bg-light: #EDF7FA;
+            --white: #FFF;
+            --gray-bg: #E5E5E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--white);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 700px; /* Sedikit lebih sempit untuk form kontak */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 1. HEADER (SAMA DENGAN FILE LAIN) --- */
+        .header {
+            display: flex;
+            justify-content: flex-end; /* Navigasi di kanan */
+            align-items: center;
+            padding: 30px 60px;
+            height: 100px;
+            position: relative;
+            max-width: 860px; /* Agar menu di tengah */
+            margin: 0 auto;
+        }
+
+        .header .logo {
+            display: none;
+        }
+
+        .header .nav {
+            display: flex;
+        }
+
+        .header .nav a {
+            font-size: 20px;
+            font-weight: 500;
+            color: #000;
+            margin-left: 33px;
+            transition: color 0.2s;
+        }
+        
+        /* Memberikan warna merah pada link "Kontak" karena ini adalah halaman aktif */
+        .header .nav a[href="#"] { /* Menggunakan '#' karena link Kontak biasanya href="#" */
+            color: var(--primary-color);
+        }
+
+        .header .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* --- 2. CONTACT PAGE LAYOUT --- */
+        .contact-section {
+            padding: 70px 0 70px 0;
+        }
+        
+        .contact-section h1 {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 60px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark-color);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .contact-form button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .contact-form button:hover {
+            background-color: #e05c5c; /* Warna merah sedikit lebih gelap */
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: var(--dark-color);
+        }
+
+        /* --- 3. FOOTER (SAMA DENGAN FILE LAIN) --- */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            margin: 0 17px;
+            display: inline-block;
+        }
+
+        .social-links img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .copyright {
+            margin-top: 26px;
+            font-size: 14px;
+        }
+
+        /* ======================================= */
+        /* --- MEDIA QUERY: TAMPILAN MOBILE (MAX-WIDTH: 768px) --- */
+        /* ======================================= */
+        @media (max-width: 768px) {
+            
+            .contact-section h1 {
+                font-size: 30px;
+                line-height: 40px;
+                margin-bottom: 30px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+            
+            /* HEADER: MOBILE */
+            .header {
+                justify-content: space-between;
+                padding: 15px 15px;
+                align-items: flex-start;
+                max-width: 100%;
+            }
+
+            .header .logo {
+                display: block; 
+                font-weight: 700;
+                font-size: 20px;
+            }
+
+            .header .nav {
+                display: none; 
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                z-index: 10;
+            }
+
+            .header .nav.open {
+                display: flex; 
+            }
+
+            .header .nav a {
+                margin: 0;
+                padding: 15px 20px;
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                text-align: right;
+            }
+
+            .header .nav a:last-child {
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block; 
+                background: none;
+                border: none;
+                font-size: 30px;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Halo, Saya Ade</div>
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a> 
+            <a href="works.html">Karya</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Kontak</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Tombol menu">&#9776;</button>
+    </header>
+
+    <main class="container">
+        <section class="contact-section">
+            <h1>Hubungi Saya</h1>
+            
+            <form class="contact-form" action="#" method="POST">
+                
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda">
+                
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" name="email" required placeholder="Masukkan alamat email aktif">
+                
+                <label for="subject">Subjek / Keperluan</label>
+                <input type="text" id="subject" name="subject" required placeholder="Contoh: Diskusi Proyek Baru">
+                
+                <label for="message">Pesan Anda</label>
+                <textarea id="message" name="message" required placeholder="Jelaskan kebutuhan Anda secara detail..."></textarea>
+                
+                <button type="submit">Kirim Pesan</button>
+            </form>
+            
+            <div class="contact-info">
+                <p>Atau hubungi saya langsung:</p>
+                <p>Email: Adeanangkurniawan@gmail.com</p>
+                <p>Telepon: +62 881-9725-510</p>
+            </div>
+            
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><img src="FB.jpg" alt="Facebook"></a>
+            <a href="#" aria-label="Instagram"><img src="IG.jpg" alt="Instagram"></a>
+            <a href="#" aria-label="Twitter"><img src="tw.jpg" alt="Twitter"></a>
+            <a href="#" aria-label="LinkedIn"><img src="Linkedin.jpg" alt="LinkedIn"></a>
+        </div>
+        <p class="copyright">Hak Cipta ©2020 Ade Anang Kurniawan. Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            var nav = document.getElementById('main-nav');
+            // Menambahkan atau menghapus class 'open' pada elemen navigasi
+            nav.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

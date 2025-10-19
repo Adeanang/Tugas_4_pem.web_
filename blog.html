@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Ade Anang Kurniawan - mahasiswa TI</title>
+    
+    <style>
+        /* --- 0. FONT & RESET DASAR --- */
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary-color: #FF6464;
+            --secondary-color: #00A8CC;
+            --dark-color: #21243D;
+            --light-color: #8695A7;
+            --bg-light: #EDF7FA;
+            --white: #FFF;
+            --gray-bg: #E5E5E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--white);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 1. HEADER (DESKTOP LAYOUT) --- */
+        .header {
+            display: flex;
+            justify-content: flex-end; /* Navigasi di kanan */
+            align-items: center;
+            padding: 30px 60px;
+            height: 100px;
+            position: relative;
+        }
+
+        .header .logo {
+            display: none;
+        }
+
+        .header .nav {
+            display: flex;
+        }
+
+        .header .nav a {
+            font-size: 20px;
+            font-weight: 500;
+            color: #000;
+            margin-left: 33px;
+            transition: color 0.2s;
+        }
+        
+        /* Memberikan warna merah pada link "Blog" karena ini adalah halaman aktif */
+        .header .nav a[href="blog.html"] {
+            color: var(--primary-color);
+        }
+
+        .header .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* --- 2. BLOG PAGE LAYOUT --- */
+        .blog-page-title {
+            padding: 70px 0 20px 0;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 60px;
+            color: var(--dark-color);
+        }
+        
+        .blog-list {
+            padding-bottom: 70px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        
+        .blog-post {
+            padding: 25px 0;
+            border-bottom: 1px solid #E0E0E0; /* Pemisah antar post */
+        }
+        
+        .blog-post:last-child {
+            border-bottom: none;
+        }
+
+        .blog-post h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 40px;
+        }
+        
+        .blog-post h2 a {
+             color: var(--dark-color); /* Pastikan judul tetap hitam */
+             text-decoration: none;
+        }
+        
+        .blog-post h2 a:hover {
+            color: var(--primary-color);
+        }
+
+        .post-meta {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .post-meta .date {
+            margin-right: 20px;
+            font-weight: 400;
+            color: var(--dark-color);
+        }
+
+        .post-meta .category {
+            color: var(--light-color);
+            font-weight: 400;
+        }
+
+        .blog-post p {
+            font-size: 16px;
+        }
+
+        /* --- 3. FOOTER (SAMA DENGAN FILE LAIN) --- */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            margin: 0 17px;
+            display: inline-block;
+        }
+
+        .social-links img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .copyright {
+            margin-top: 26px;
+            font-size: 14px;
+        }
+
+        /* ======================================= */
+        /* --- MEDIA QUERY: TAMPILAN MOBILE (MAX-WIDTH: 768px) --- */
+        /* ======================================= */
+        @media (max-width: 768px) {
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .blog-page-title {
+                font-size: 30px;
+                text-align: center;
+                padding: 30px 0 20px 0;
+            }
+
+            /* HEADER: MOBILE */
+            .header {
+                justify-content: space-between;
+                padding: 15px 15px;
+                align-items: flex-start;
+            }
+
+            .header .logo {
+                display: block; 
+                font-weight: 700;
+                font-size: 20px;
+            }
+
+            .header .nav {
+                display: none; 
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                z-index: 10;
+            }
+
+            .header .nav.open {
+                display: flex; 
+            }
+
+            .header .nav a {
+                margin: 0;
+                padding: 15px 20px;
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                text-align: right;
+            }
+
+            .header .nav a:last-child {
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block; 
+                background: none;
+                border: none;
+                font-size: 30px;
+                cursor: pointer;
+            }
+            
+            /* BLOG LIST: MOBILE */
+            .blog-post {
+                padding: 20px 0;
+            }
+            
+            .blog-post h2 {
+                font-size: 22px;
+                line-height: 30px;
+            }
+            
+            .post-meta {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Halo, Saya Ade</div>
+        <nav class="nav" id="main-nav">
+            <a href="index.html">Home</a> 
+            <a href="works.html">Karya</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Kontak</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Tombol menu">&#9776;</button>
+    </header>
+
+    <main class="container">
+        <h1 class="blog-page-title">Blog</h1>
+
+        <section class="blog-list">
+            
+            <article class="blog-post">
+                <h2><a href="single-blog.html">Penerapan Microservices untuk Skalabilitas Aplikasi</a></h2>
+                <div class="post-meta">
+                    <span class="date">12 Feb 2020</span>
+                    <span class="category">Arsitektur, Cloud Computing</span>
+                </div>
+                <p>Panduan langkah demi langkah tentang bagaimana memecah aplikasi monolitik menjadi layanan independen menggunakan Docker dan Kubernetes.</p>
+            </article>
+
+            <article class="blog-post">
+                <h2><a href="single-blog.html">Keamanan API: OAuth 2.0 dan JSON Web Tokens (JWT)</a></h2>
+                <div class="post-meta">
+                    <span class="date">12 Feb 2020</span>
+                    <span class="category">Keamanan, Pengembangan API</span>
+                </div>
+                <p>Menganalisis protokol otentikasi dan otorisasi modern untuk mengamankan komunikasi antara klien dan server.</p>
+            </article>
+
+            <article class="blog-post">
+                <h2><a href="single-blog.html">Mengapa Setiap Developer Harus Menguasai Git Flow</a></h2>
+                <div class="post-meta">
+                    <span class="date">12 Feb 2020</span>
+                    <span class="category">Pengembangan, DevOps</span>
+                </div>
+                <p>Penjelasan tentang metodologi Git Flow untuk manajemen branch yang konsisten dalam proyek tim skala besar.</p>
+            </article>
+
+            <article class="blog-post">
+                <h2><a href="single-blog.html">Tips Optimasi Basis Data PostgreSQL Skala Besar</a></h2>
+                <div class="post-meta">
+                    <span class="date">12 Feb 2020</span>
+                    <span class="category">Basis Data, Optimasi Kinerja</span>
+                </div>
+                <p>Teknik tuning konfigurasi dan query untuk memastikan kecepatan dan efisiensi basis data PostgreSQL di lingkungan produksi.</p>
+            </article>
+            
+            <article class="blog-post">
+                <h2><a href="single-blog.html">Membangun CI/CD Pipeline dengan Jenkins</a></h2>
+                <div class="post-meta">
+                    <span class="date">12 Feb 2020</span>
+                    <span class="category">DevOps, Otomatisasi</span>
+                </div>
+                <p>Integrasi dan pengiriman berkelanjutan menggunakan Jenkins untuk mempercepat proses deployment dan meminimalkan downtime.</p>
+            </article>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><img src="FB.jpg" alt="Facebook"></a>
+            <a href="#" aria-label="Instagram"><img src="IG.jpg" alt="Instagram"></a>
+            <a href="#" aria-label="Twitter"><img src="tw.jpg" alt="Twitter"></a>
+            <a href="#" aria-label="LinkedIn"><img src="Linkedin.jpg" alt="LinkedIn"></a>
+        </div>
+        <p class="copyright">Hak Cipta ©2020 Ade Anang Kurniawan. Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            var nav = document.getElementById('main-nav');
+            // Menambahkan atau menghapus class 'open' pada elemen navigasi
+            nav.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
